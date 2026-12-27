@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="Shlagbaum">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Shlagbaum</title>
+<meta name="claude:search" content="Shlagbaum: O‘zbekiston haydovchilik guvohnomasi (prava) nazariy imtihoniga tayyorlanish uchun o‘zbekcha test. 20 ta savol, taymer, ovoz chiqarib koyiydigan va tushuntiradigan qattiqqo‘l AI ustoz, xatolar ustida ishlash. Yo‘l harakati qoidalari (YHQ) mashqi.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+/* Layout: bitta ustun, yo‘l belgisi ko‘rinishidagi sarlavha */
+:root{--bg:#eef1f5;--card:#fff;--fg:#15202e;--mut:#556274;--line:#cbd3de;--sign:#0b4ea2;--on:#fff;--ok:#1a7f45;--bad:#b92b27;--okbg:#e1f4e8;--badbg:#fbe5e4;--font:Overpass,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111720;--card:#1b2330;--fg:#e8edf4;--mut:#a0adbf;--line:#344053;--sign:#2f73c9;--ok:#5ccb8a;--bad:#ff8a85;--okbg:#173526;--badbg:#3d2022;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#111720;--card:#1b2330;--fg:#e8edf4;--mut:#a0adbf;--line:#344053;--sign:#2f73c9;--ok:#5ccb8a;--bad:#ff8a85;--okbg:#173526;--badbg:#3d2022;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--font)}
+main{max-width:620px;margin:auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--sign);color:var(--on);border-radius:14px;padding:16px 18px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 5px var(--on)}
+h1{margin:0;font-size:1.7rem;font-weight:800}header p{margin:0}
+h2{font-size:1.15rem;margin:12px 0}
+button{font:600 1rem/1.35 var(--font);width:100%;text-align:left;padding:13px 15px;margin-top:9px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);cursor:pointer}
+button.main{background:var(--sign);border-color:var(--sign);color:var(--on);text-align:center}
+button:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+button:disabled{cursor:default}
+.ok{border-color:var(--ok);background:var(--okbg)}.bad{border-color:var(--bad);background:var(--badbg)}
+.pic{text-align:center;margin-top:12px}
+.bar{display:flex;justify-content:space-between;color:var(--mut);margin-top:16px;font-variant-numeric:tabular-nums}
+.note{color:var(--mut);font-size:.9rem}
+.box{background:var(--card);border-radius:10px;padding:12px 15px;margin-top:12px}
+.teach{display:flex;gap:12px;align-items:flex-start;margin-top:12px}.teach>div:last-child{min-width:0}.face{flex:none;line-height:0}
+.teach.angry strong{color:var(--bad)}
+.meter{display:grid;grid-template-columns:1fr auto;gap:4px 10px}progress{grid-column:1/-1;width:100%;height:8px;accent-color:var(--ok)}
+.road svg{display:block;width:100%;max-width:420px;margin:auto;border-radius:12px;overflow:hidden}
+.car{cursor:pointer;transition:transform .9s ease-in,opacity .9s ease-in}.car.gone{opacity:0;pointer-events:none}.car:focus-visible{outline:2px solid #fff}
+.stage{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 20px) 20px calc(env(safe-area-inset-bottom,0px) + 20px)}
+.big svg{width:min(62vw,260px);height:auto}
+.talk .big{animation:bob .6s ease-in-out infinite alternate}
+.talk .big .mouth{animation:yap .22s ease-in-out infinite alternate}
+.mouth{transform-box:fill-box;transform-origin:center}
+.cap{font-size:1.5rem;font-weight:800;text-align:center;max-width:22ch;min-height:4.5em;margin:0;text-wrap:balance}
+.stage button{max-width:340px}
+@keyframes yap{from{transform:scaleY(.4)}to{transform:scaleY(1.6)}}@keyframes bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.talk .big,.talk .big .mouth{animation:none}}
+input{box-sizing:border-box;width:100%;margin-top:12px;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:16px var(--font)}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Shlagbaum</h1><p>O‘zbekiston, nazariy imtihonga tayyorgarlik</p></header>
+<div id="app"></div>
+</main>
+<script>
+// [savol, to‘g‘ri javob, xato, xato, band]
+const Q=[
+["Aholi punktida umumiy tezlik chegarasi qancha?","70 km/soat","80 km/soat","100 km/soat","Qaror, 1-band"],
+["Maktab va bog‘cha atrofidagi yo‘llarda (300 m gacha) tezlik qancha?","30 km/soat","40 km/soat","50 km/soat","Qaror, 1-band"],
+["Turar joy dahasida ruxsat etilgan eng yuqori tezlik?","20 km/soat","30 km/soat","40 km/soat","Qaror, 1-band"],
+["Piyodalar o‘tish joyidan oldin kamida necha metr qolganda to‘xtash mumkin?","10 m","5 m","15 m","91-band"],
+["Qatnov qismlari kesishmasidan necha metrdan yaqinda to‘xtash taqiqlanadi?","30 m","10 m","50 m","91-band"],
+["Bekat belgisidan necha metrdan yaqinda to‘xtash taqiqlanadi (yo‘lovchi tushirishdagi istisnodan tashqari)?","15 m","10 m","30 m","91-band"],
+["Qayrilib olish joyidan necha metr oldin yoki keyin to‘xtash taqiqlanadi?","30 m","15 m","50 m","91-band"],
+["Temir yo‘l kesishmasi yaqinida necha metrgacha to‘xtab turish taqiqlanadi?","50 m","30 m","100 m","92-band"],
+["To‘xtagan mashina bilan sidirg‘a chiziq orasida kamida qancha joy qolishi kerak?","3 m","2 m","5 m","91-band"],
+["Ko‘rinish necha metrdan kam bo‘lgan yo‘l do‘ngligi yaqinida to‘xtash taqiqlanadi?","100 m","150 m","300 m","91-band"],
+["Tunnelda to‘xtash mumkinmi?","Yo‘q, taqiqlanadi","Ha, 10 daqiqagacha","Ha, faqat kechasi","91-band"],
+["«To‘xtash» deganda qancha vaqtgacha harakatni to‘xtatish tushuniladi?","10 daqiqagacha","5 daqiqagacha","30 daqiqagacha","6-band"],
+["«Yetarlicha ko‘rinmaslik» bu ko‘rinish masofasi necha metrdan kam bo‘lishi?","300 m","100 m","500 m","6-band"],
+["Teng ahamiyatli yo‘llar chorrahasida relssiz transport kimga yo‘l beradi?","O‘ngdan kelayotganga","Chapdan kelayotganga","Tezroq kelayotganga","105-band"],
+["Aylanma chorrahada kim ustunlikka ega?","Aylanada harakatlanayotgan","Aylanaga kirayotgan","Katta o‘lchamli transport","98-band"],
+["Yashil chiroqda chapga burilayotgan haydovchi kimga yo‘l beradi?","Qarshidan to‘g‘riga va o‘ngga ketayotganlarga","Hech kimga","Faqat orqadan kelayotganlarga","99-band"],
+["Svetoforda sariq chiroq miltillayapti. Bu qanday chorraha?","Tartibga solinmagan","Tartibga solingan","Harakat taqiqlangan","98-band"],
+["Yo‘l qoplamasini aniqlab bo‘lmaydi va imtiyoz belgisi yo‘q. O‘zingizni qanday hisoblaysiz?","Ikkinchi darajali yo‘lda","Asosiy yo‘lda","Teng ahamiyatli yo‘lda","108-band"],
+["Teng ahamiyatli chorrahada tramvay va avtomobil. Kim oldin o‘tadi?","Tramvay","Avtomobil","O‘ngdagisi har doim","105-band"],
+["Ikkinchi darajali yo‘ldan chiqayotgan haydovchi nima qiladi?","Asosiy yo‘ldagilarga yo‘l beradi","Faqat to‘g‘riga ketayotganlarga yo‘l beradi","Signal berib birinchi o‘tadi","104-band"],
+["Burilayotganda kesib o‘tayotgan piyodaga kim yo‘l beradi?","Burilayotgan haydovchi","Piyoda","Kim kech kelsa, o‘sha","96-band"],
+["Oq hassa bilan ishora berayotgan ko‘zi ojiz piyodani qachon o‘tkazib yuborish kerak?","Har qanday holda","Faqat o‘tish joyida","Faqat yashil chiroqda","113-band"],
+["Yopiq shlagbaum oldida (boshqa belgi va chiziq yo‘q) kamida qancha masofada to‘xtaysiz?","5 m","2 m","15 m","119-band"],
+["Shlagbaumsiz kesishmada birinchi relsdan kamida necha metr oldin to‘xtaysiz?","10 m","5 m","20 m","119-band"],
+["Shlagbaum yopila boshladi, svetofor hali taqiqlamayapti. Nima qilasiz?","Kesishmaga kirmayman","Tezlashib o‘tib ketaman","Signal berib o‘taman","118-band"],
+["Umumiy xatar ishorasi qanday beriladi?","1 uzun va 3 qisqa","3 uzun va 1 qisqa","Uzluksiz bitta uzun","120-band"],
+["Qarshidagi mashinaga kamida necha metr qolganda uzoqni yorituvchi chiroq almashtiriladi?","150 m","50 m","300 m","135-band"],
+["Ko‘zingiz qamashib qoldi. To‘g‘ri harakat qaysi?","Avariya chirog‘ini yoqib, tasmani o‘zgartirmay sekinlab to‘xtash","Darhol o‘ng tasmaga o‘tib ketish","Uzoqni yorituvchi chiroqni yoqish","135-band"],
+["Egiluvchan ulagich bilan shatakka olishda mashinalar orasi qancha bo‘ladi?","4–6 m","1–3 m","8–10 m","144-band"],
+["Qattiq ulagich bilan shatakka olishda masofa ko‘pi bilan qancha?","4 m","6 m","8 m","144-band"],
+["Yaxmalakda qaysi usulda shatakka olish taqiqlanadi?","Egiluvchan ulagich bilan","Qattiq ulagich bilan","Qisman ortish bilan","145-band"],
+["Aholi punktida bekatdan qo‘zg‘alayotgan avtobusga nima qilasiz?","Yo‘l beraman","Signal berib o‘tib ketaman","Avtobus meni kutishi shart","133-band"],
+["Qiyalikda to‘siq sababli o‘tish qiyin. Kim yo‘l beradi?","Pastga tushayotgan","Tepaga chiqayotgan","Yengil avtomobil","128-band"],
+["1.13 belgili tik nishablikda nima taqiqlanadi?","Uzatma yoki ilashishni ajratib harakatlanish","Past uzatmada harakatlanish","Tormoz bosish","130-band"],
+["Xavfsizlik kamarini kim taqishi shart?","Haydovchi va old o‘rindiqdagi yo‘lovchi","Faqat haydovchi","Faqat shahardan tashqarida haydovchi","9-band"],
+["Rulda telefondan qachon gaplashish mumkin?","Qo‘l ishlatmaydigan uskuna orqali","Svetoforgacha qo‘lda ushlab","Tezlik 30 km/soatdan past bo‘lsa","12-band"],
+["Yuk oldinga yoki orqaga qancha chiqsa, «Katta o‘lchamli yuk» belgisi kerak?","1 m dan ortiq","0,5 m dan ortiq","2 m dan ortiq","163-band"],
+["Yengil avtomobil tomidagi yukning balandligi ko‘pi bilan qancha (velosipeddan tashqari)?","1 m","1,5 m","2 m","162-band"],
+["«B» toifasi uchun necha yosh kerak?","18","16","21","149-band"],
+["«B» toifasidagi avtomobilning ruxsat etilgan to‘liq vazni chegarasi?","3 500 kg","2 500 kg","5 000 kg","8-band"],
+["Moped va skuterni necha yoshdan boshqarish mumkin?","16","14","18","165-band"],
+["Avtomagistralda qaysi harakat taqiqlanadi?","Orqaga harakatlanish","O‘ng tasmada yurish","Maxsus maydonchada to‘xtash","121-band"],
+["Orqa tumanga qarshi chiroqni qachon yoqish mumkin?","Faqat yetarlicha ko‘rinmaydigan sharoitda","Har qanday kechasi","Tormoz bosilganda","140-band"]];
+// Yo‘l belgilari (SVG)
+const svg=b=>'<svg viewBox="0 0 100 100" width="150" height="150" role="img" aria-label="Yo‘l belgisi">'+b+'</svg>';
+const RED='#d52b1e',BLUE='#1259b5',W='#fff',K='#111';
+const ring=x=>svg('<circle cx="50" cy="50" r="44" fill="'+W+'" stroke="'+RED+'" stroke-width="10"/>'+x);
+const blue=x=>svg('<circle cx="50" cy="50" r="48" fill="'+BLUE+'"/>'+x);
+const stopX=x=>svg('<circle cx="50" cy="50" r="44" fill="'+BLUE+'" stroke="'+RED+'" stroke-width="10"/><path d="'+x+'" stroke="'+RED+'" stroke-width="9"/>');
+const car=(x,c)=>'<path transform="translate('+x+' 40)" fill="'+c+'" d="M2 10l4-9h18l4 9 2 1v10h-4v4h-6v-4h-10v4h-6v-4h-4v-10z"/>';
+const S={
+stop:svg('<path d="M30 3h40l27 27v40L70 97H30L3 70V30z" fill="'+RED+'"/><text x="50" y="61" text-anchor="middle" font-family="Arial" font-weight="700" font-size="28" fill="'+W+'">STOP</text>'),
+way:svg('<path d="M5 12h90L50 92z" fill="'+W+'" stroke="'+RED+'" stroke-width="9" stroke-linejoin="round"/>'),
+main:svg('<path d="M50 3l47 47-47 47L3 50z" fill="'+W+'" stroke="#777" stroke-width="2"/><path d="M50 18l32 32-32 32-32-32z" fill="#f5c400"/>'),
+entry:svg('<circle cx="50" cy="50" r="48" fill="'+RED+'"/><path d="M20 43h60v14H20z" fill="'+W+'"/>'),
+closed:ring(''),
+speed:ring('<text x="50" y="63" text-anchor="middle" font-family="Arial" font-weight="700" font-size="38" fill="'+K+'">50</text>'),
+over:ring(car(17,RED)+car(53,K)),
+nostop:stopX('M20 20l60 60M80 20L20 80'),
+nopark:stopX('M20 20l60 60'),
+round:blue('<g fill="none" stroke="'+W+'" stroke-width="7"><path d="M29 62A24 24 0 0 1 43 27M62 30A24 24 0 0 1 72 63M62 72A24 24 0 0 1 37 71"/></g><path fill="'+W+'" d="M40 18l15 7-13 11zM79 57l-5 16-11-13zM30 76l-4-16 16 4z"/>'),
+ahead:blue('<path fill="'+W+'" d="M50 14l20 27H57v45H43V41H30z"/>'),
+walk:svg('<rect x="3" y="3" width="94" height="94" rx="6" fill="'+BLUE+'"/><path d="M50 10L92 86H8z" fill="'+W+'"/><g stroke="'+K+'" stroke-width="6" fill="none" stroke-linecap="round"><path d="M53 43l-5 18 10 16M48 61l-10 16M52 46l11 11M52 46l-12 10"/></g><circle cx="55" cy="33" r="5" fill="'+K+'"/>')};
+const belgi=(k,a,b,c)=>Q.push(['Bu belgi nimani bildiradi?',a,b,c,'Yo‘l belgisi',k]);
+const FIRST=Q.length;
+belgi('stop','To‘xtamasdan o‘tish taqiqlanadi','To‘xtab turish taqiqlanadi','Kirish faqat avtobuslarga');
+belgi('way','Yo‘l bering','Asosiy yo‘l','Tik nishablik');
+belgi('main','Asosiy yo‘l','Yo‘l bering','Xavfli yuk');
+belgi('entry','Kirish taqiqlanadi','To‘xtash taqiqlanadi','Boshi berk ko‘cha');
+belgi('closed','Harakatlanish taqiqlanadi','Kirishga ruxsat','Aylanma harakat');
+belgi('speed','Tezlikni 50 km/soatdan oshirmaslik','Tezlikni 50 km/soatdan kamaytirmaslik','50 metrdan keyin to‘xtash');
+belgi('over','Quvib o‘tish taqiqlanadi','Yengil avtomobillar kirishi taqiqlanadi','Yonma-yon to‘xtashga ruxsat');
+belgi('nostop','To‘xtash taqiqlanadi','To‘xtab turish taqiqlanadi','Chorraha');
+belgi('nopark','To‘xtab turish taqiqlanadi','To‘xtash taqiqlanadi','Kirish taqiqlanadi');
+belgi('round','Aylanma harakatlanish','Qayrilib olish taqiqlanadi','Reversiv harakat');
+belgi('ahead','Faqat to‘g‘riga harakatlanish','Bir tomonlama yo‘l tugadi','Tik balandlik');
+belgi('walk','Piyodalar o‘tish joyi','Piyodalar harakati taqiqlanadi','Bolalar');
+// Ustoz tushuntirishlari, Q bilan bir xil tartibda
+const E=[
+"Aholi punktida piyoda ko‘p. Belgi boshqacha ko‘rsatmasa, 70 dan oshirmang.",
+"U yerda bolalar bor, ular kutilmaganda yo‘lga chiqib qoladi. Tormozlashga ulgurishingiz kerak.",
+"Dahada bolalar o‘ynaydi, piyoda va mashina aralash yuradi. Sekin yuring.",
+"Yaqinroqda turgan mashina piyodani to‘sib qo‘yadi, boshqa haydovchi uni ko‘rmay qoladi.",
+"Kesishma yaqinidagi mashina ko‘rinishni to‘sadi va burilayotganlarga xalaqit beradi.",
+"Avtobus bekatga bemalol kirib chiqishi kerak.",
+"Qayrilayotgan mashinaga joy ham, ko‘rinish ham kerak.",
+"Temir yo‘l yaqinida turgan mashina ko‘rinishni to‘sadi va relsgacha tirbandlik yasaydi.",
+"Boshqalar sidirg‘a chiziqni bosmasdan sizni aylanib o‘ta olishi kerak.",
+"Do‘nglik orqasidan kelayotgan sizni kech ko‘radi va urib ketishi mumkin.",
+"Tunnel tor va qorong‘i. Turgan mashina ketma-ket avariyaga sabab bo‘ladi.",
+"Qisqa to‘xtash 10 daqiqagacha. Yuk yoki yo‘lovchi ishi bo‘lmasa, undan uzog‘i to‘xtab turish bo‘ladi.",
+"Tuman, yomg‘ir yoki qorong‘ida 300 metrdan narisi ko‘rinmasa, bu yetarlicha ko‘rinmaslik.",
+"O‘ng qo‘l qoidasi: o‘ng tomoningizdan kelayotganga yo‘l berasiz.",
+"Aylanadagi allaqachon harakatda. Kirayotgan kutadi.",
+"Yashil yurishga ruxsat beradi, lekin ustunlik bermaydi. Qarshidagi to‘g‘riga va o‘ngga ketayotganlar oldin o‘tadi.",
+"Miltillovchi sariqda svetofor tartib bermaydi. Belgilar va chorraha qoidasiga qaraysiz.",
+"Shubha bo‘lsa, o‘zingizni ikkinchi darajalida deb biling. Shunda xavfsiz tomonda bo‘lasiz.",
+"Tramvay relsdan chiqib sizni aylanib o‘ta olmaydi, teng sharoitda ustunlik unda.",
+"Asosiy yo‘ldagilar ustun. Ular qayoqqa ketishidan qat’i nazar, siz kutasiz.",
+"Piyodaning himoyasi yo‘q. Burilayotgan haydovchi kutadi.",
+"Ko‘zi ojiz odam mashinani ko‘rmaydi, shuning uchun qayerda bo‘lsa ham o‘tkazib yuborasiz.",
+"Shlagbaumga tiqilib turmang, u harakatlanganda xavfsiz masofa qolsin.",
+"Poyezd relsdan tashqariga ham chiqib turadi, shuning uchun uzoqroqda to‘xtang.",
+"Yopila boshladimi, poyezd yaqin. Kirsangiz ichkarida qamalib qolishingiz mumkin.",
+"Yodlang: avval bitta uzun, keyin uchta qisqa.",
+"Uzoqni yorituvchi chiroq qarshidagi haydovchining ko‘zini qamashtiradi.",
+"Ko‘rmay turib tasma almashtirsangiz, yondagini urasiz. O‘z tasmangizda sekin to‘xtang.",
+"Arqon juda kalta bo‘lsa urilasiz, juda uzun bo‘lsa boshqarish qiyinlashadi.",
+"Qattiq ulagich masofani o‘zi ushlab turadi, u 4 metrdan uzun bo‘lmaydi.",
+"Yaxmalakda egiluvchan arqondagi mashina sirpanib, yonga yoki oldingisiga urilib ketadi.",
+"Avtobusni tirbandlikda qoldirmang: sekinlab, bekatdan chiqib olishiga imkon bering.",
+"Tepaga chiqayotganga joyidan qayta qo‘zg‘alish qiyin, shuning uchun pastga tushayotgan yo‘l beradi.",
+"Uzatma ajratilsa, dvigatel tormozlamaydi. Tormoz qizib ishlamay qolishi mumkin.",
+"Old o‘rindiq zarbani to‘g‘ridan oladi. Kamar sizni oynaga urilishdan saqlaydi.",
+"Ikkala qo‘l va butun e’tibor yo‘lda bo‘lishi kerak.",
+"Orqadagilar va yondagilar chiqib turgan yukni oldindan ko‘rishi kerak.",
+"Baland yuk mashinani beqaror qiladi. Yodlang: bir metr.",
+"B toifasi 18 yoshdan beriladi.",
+"3 500 kilogrammgacha B toifasi, undan og‘iri boshqa toifa.",
+"Moped va skuterga 16 yosh, B toifasidan ikki yosh kichik.",
+"Avtomagistralda hamma tez ketadi. Orqaga yursangiz, orqadagi to‘xtashga ulgurmaydi.",
+"Orqa tumanga qarshi chiroq juda yorqin, ochiq havoda orqadagining ko‘zini oladi.",
+"STOP belgisida to‘liq to‘xtaysiz, atrofga qaraysiz, keyin yurasiz.",
+"Uchi pastga qaragan uchburchak: yo‘l bering.",
+"Sariq romb: siz asosiy yo‘ldasiz.",
+"Qizil doira ichida oq to‘rtburchak: bu tomondan kirib bo‘lmaydi.",
+"Ichi bo‘sh qizil halqa: bu yo‘lda harakatlanish taqiqlangan.",
+"Qizil halqa cheklaydi: 50 dan oshirmang. Ko‘k doiradagi son esa eng kam tezlikni bildiradi.",
+"Qizil va qora ikkita mashina: quvib o‘tish taqiqlangan.",
+"Ikkita kesishgan chiziq: qisqa to‘xtash ham mumkin emas.",
+"Bitta chiziq: to‘xtab turish mumkin emas, qisqa to‘xtash mumkin.",
+"Ko‘k doiradagi aylana strelkalar: strelka yo‘nalishida aylanasiz.",
+"Ko‘k doira buyuradi: faqat to‘g‘riga.",
+"Ko‘k kvadratda yurayotgan odam: piyodalar o‘tish joyi, sekinlang."
+];
+// Quvib o‘tish (oxiriga qo‘shiladi, eski indekslar o‘zgarmaydi)
+[["Piyodalar o‘tish joyida quvib o‘tish mumkinmi?", "Yo‘q, taqiqlanadi", "Ha, piyoda bo‘lmasa", "Ha, signal berib", "Oldingi mashina ostidan piyoda chiqib qolishi mumkin, sen uni ko‘rmaysan."],
+["Ko‘prik ustida quvib o‘tish mumkinmi?", "Yo‘q, taqiqlanadi", "Ha, kunduzi", "Ha, yuk mashinasini", "Ko‘prikda qochadigan joy yo‘q."],
+["Temir yo‘l kesishmasidan oldin necha metr ichida quvib o‘tish taqiqlanadi?", "100 m", "50 m", "20 m", "Kesishma oldida hamma e’tibor poyezdda bo‘lishi kerak."],
+["Tartibga solingan chorrahada quvib o‘tish mumkinmi?", "Yo‘q, taqiqlanadi", "Ha, yashil chiroqda", "Ha, chapga ishora berib", "Chorrahada kim qayoqqa burilishini bilmaysan."],
+["Tartibga solinmagan chorrahada qaysi holda quvib o‘tish taqiqlanadi?", "Asosiy bo‘lmagan yo‘lda ketayotganda", "Faqat kechasi", "Faqat yomg‘irda", "Ikkinchi darajali yo‘lda o‘zing yo‘l berishing kerak, quvib o‘tishga o‘rin yo‘q."],
+["Ko‘rinishi cheklangan do‘nglik tepasi yaqinida quvib o‘tish mumkinmi?", "Yo‘q, taqiqlanadi", "Ha, tezlik oshirib", "Ha, signal berib", "Qarshidan kim kelayotganini ko‘rmaysan."],
+["Sizni quvib o‘tishayotganda nima qilish taqiqlanadi?", "Tezlikni oshirib to‘sqinlik qilish", "Tezlikni kamaytirish", "O‘ngroqdan yurish", "Tezlashsang, quvayotgan haydovchi qarshi tasmada qolib ketadi."],
+["Quvib o‘tishdan oldin nimaga ishonch hosil qilish kerak?", "Yo‘l bo‘sh va orqadagi sizni quvib o‘tmayapti", "Faqat oldingi mashina sekin yuryapti", "Radio o‘chirilgan", "Oldinni ham, orqani ham tekshirmasang, to‘qnashasan."]].forEach(([q,a,b,c,e])=>{Q.push([q,a,b,c,'12-bob']);E.push(e)});
+const $=document.getElementById('app'),KEY='prava-xato';
+let set,i,score,wrong,exam,end,timer,picks;
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+function el(t,txt,cls,p=$){const e=document.createElement(t);e.textContent=txt;if(cls)e.className=cls;p.appendChild(e);return e}
+function btn(t,f,c){const b=el('button',t,c);b.onclick=f;return b}
+const TTS=window.speechSynthesis;
+if(TTS)TTS.getVoices();
+const hush=()=>{if(TTS)TTS.cancel()};
+// O‘zbekcha ovoz bo‘lmasa, matn turkcha imloga o‘giriladi, shunda talaffuz yaqinroq chiqadi
+const toTr=t=>t.toLowerCase().replace(/[‘’ʻʼ']/g,"'").replace(/o'/g,'ö').replace(/g'/g,'ğ').replace(/sh/g,'ş').replace(/ch/g,'ç').replace(/j/g,'c').replace(/x/g,'h').replace(/q/g,'k').replace(/'/g,'');
+const MALE=/sardor|tolga|ahmet|male(?!.*female)|erkek|erkak/i;
+function bestVoice(){const v=TTS.getVoices();for(const l of ['uz','tr','az']){const a=v.filter(x=>x.lang.toLowerCase().startsWith(l));if(a.length)return a.find(x=>MALE.test(x.name)&&!/female/i.test(x.name))||a[0]}}
+function speak(text,msg,done){
+ if(!TTS){msg.textContent='Bu qurilmada ovoz ishlamaydi. Sahifani telefon brauzerida oching.';return}
+ hush();const voice=bestVoice(),uz=voice&&voice.lang.toLowerCase().startsWith('uz'),male=voice&&MALE.test(voice.name)&&!/female/i.test(voice.name);
+ const u=new SpeechSynthesisUtterance(!voice||uz?text.replace(/[‘’ʻ]/g,''):toTr(text));
+ if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='uz-UZ';
+ u.rate=.92;u.pitch=male?1:.55;if(done)u.onend=done;u.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')msg.textContent='Ovozni ijro etib bo‘lmadi.'};
+ msg.textContent=uz?'':'Qurilmada o‘zbekcha ovoz topilmadi, talaffuz to‘liq toza bo‘lmaydi.';
+ TTS.speak(u)}
+// Qattiqqo‘l ustoz
+const face=mood=>'<svg viewBox="0 0 100 100" width="64" height="64" aria-hidden="true"><circle cx="50" cy="56" r="36" fill="#e8b48a"/><path d="M14 42C14 8 86 8 86 42z" fill="#1d3557"/><path d="M10 40h80v7H10z" fill="#0f2038"/><g stroke="#2b1d14" stroke-width="5" stroke-linecap="round" fill="none"><path d="'+(mood==='angry'?'M25 50l18 7M75 50l-18 7':mood==='happy'?'M26 51q8-5 16 0M58 51q8-5 16 0':'M26 52h16M58 52h16')+'"/></g><circle cx="35" cy="62" r="4" fill="#111"/><circle cx="65" cy="62" r="4" fill="#111"/><path d="M32 76q18-9 36 0q-18 3-36 0z" fill="#3a2a20"/><ellipse class="mouth" cx="50" cy="84" rx="10" ry="4" fill="#5c2b1b"/></svg>';
+const SCOLD=['Xato! Ko‘zing qayerda?','Yo‘q, bunaqasi ketmaydi! Yo‘lda shunday qilsang, avariya tayyor.','Shoshding! O‘qimay bosasanmi? Qulog‘ingni menga ber.','Bu bilim bilan hali piyoda yurasan. Qaytadan tingla.','Xato! Shuni bilmay rulga o‘tirmoqchimisan?'];
+const AGAIN=['Bu savolda oldin ham yiqilgansan! Ko‘zing qayerda edi? Necha marta aytaman?','Yana o‘sha savol, yana o‘sha xato! Endi yozib ol.'];
+const PRAISE=['Mana, xohlasang bilar ekansan. Bo‘shashma.','To‘g‘ri. Lekin kerilma, davom et.','Ha, endi boshqa gap.'];
+const pick=a=>a[Math.random()*a.length|0];
+const VKEY='prava-ovoz';
+let voiceOn=true;try{voiceOn=localStorage.getItem(VKEY)!=='0'}catch(e){}
+const plain=t=>t.replace(/[«»*#_`]/g,'').replace(/km\/soat/g,'kilometr soatiga');
+function teacher(mood,text,p=$){const d=el('div','','teach '+mood,p);el('div','','face',d).innerHTML=face(mood);const b=el('div','','',d);el('strong','Ustoz','',b);el('div',text,'',b);return b}
+const why=(n,a)=>'Sen «'+a+'» deding. To‘g‘risi: '+Q[n][1]+'. '+E[n];
+const getSample=window.claude&&window.claude.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null);
+const RULES='Sen O‘zbekistondagi qattiqqo‘l avtomaktab ustozisan. O‘zbek tilida (lotin yozuvida), sodda va qisqa (2-4 gap) javob ber. Qattiq va keskin gapir, o‘quvchini senlab koyi, lekin haqorat qilma, so‘kinma, kamsitma. Faqat yo‘l harakati, haydash va imtihon haqida javob ber. Aniq bilmagan raqam yoki band raqamini to‘qima, bilmasang shuni ayt. Markdown ishlatma.';
+function askBox(context,p){const w=el('div','','',p);w.hidden=true;
+ getSample.then(sample=>{if(!sample)return;w.hidden=false;
+  const inp=el('input','','',w);inp.placeholder='Ustozga savol yozing';inp.setAttribute('aria-label','Ustozga savol');inp.maxLength=300;
+  const go=el('button','Ustozdan so‘rash','',w),out=el('p','','',w),msg=el('p','','note',w),again=el('button','🔊 Javobni eshitish','',w);again.hidden=true;
+  again.onclick=()=>speak(plain(out.textContent),msg);
+  go.onclick=async()=>{const q=inp.value.trim();if(!q){msg.textContent='Avval savolingizni yozing.';return}
+   hush();go.disabled=true;again.hidden=true;msg.textContent='';out.textContent='Ustoz o‘ylayapti...';
+   try{const r=await sample(RULES+'\n\n'+context+'\n\nO‘quvchining savoli: '+q,{cache:false,onText:({text})=>{out.textContent=text}});
+    out.textContent=r.text;again.hidden=false;if(voiceOn&&w.isConnected)speak(plain(r.text),msg)}
+   catch(e){out.textContent='';if(e&&e.code==='not_granted'){w.hidden=true;return}
+    msg.textContent=e&&e.code==='rate_limited'?'So‘rov ko‘payib ketdi. Birozdan keyin urinib ko‘ring.':'Ustoz javob bera olmadi. Yana urinib ko‘ring.'}
+   go.disabled=false};
+  inp.onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.onclick()}})}
+// To‘liq ekranli ustoz: yuzi gapiradi, gaplar bittadan chiqadi
+const ROAST=['Savol oddiy edi, javobing esa ijod!','Shlagbaum ham sendan aqlliroq: qachon to‘xtashni biladi.','Sen rulga o‘tirsang, piyodalar boshqa ko‘chadan yuradi.','Bunaqa javob bilan senga velosiped ham erta.','Kitobni ochganmisan o‘zi yoki faqat muqovasini ko‘rganmisan?'];
+const SIGNROAST=['Belgi ko‘zingga qarab turibdi, sen esa qayoqqa qarayapsan?','Belgida rasm chizib qo‘yilgan! Yana nima qilib bersin?'];
+let stageOff=()=>{};
+function stage(lines){stageOff();let k=0,id=0,t;
+ const o=el('div','','stage',document.body),f=el('div','','big',o),c=el('p','','cap',o),msg=el('p','','note',o);
+ o.setAttribute('role','dialog');o.setAttribute('aria-label','Ustoz gapiryapti');
+ const close=el('button','Tushundim','main',o);
+ stageOff=()=>{id++;clearTimeout(t);hush();o.remove();stageOff=()=>{}};close.onclick=stageOff;close.focus();
+ const draw=m=>{f.innerHTML=face(m)};
+ function next(){const my=++id;clearTimeout(t);
+  if(k>=lines.length){o.classList.remove('talk');return}
+  const [m,line]=lines[k++];draw(m);c.textContent=line;o.classList.add('talk');
+  let gone=false;const go=()=>{if(gone||my!==id)return;gone=true;clearTimeout(t);o.classList.remove('talk');t=setTimeout(next,450)};
+  if(voiceOn&&TTS){t=setTimeout(go,line.length*140+2500);speak(plain(line),msg,go)}else t=setTimeout(go,1200+line.length*60)}
+ next()}
+const bits=t=>(t.match(/[^.!?]+[.!?]*/g)||[t]).map(x=>x.trim()).filter(Boolean);
+// Tayyorlik va mavzular
+const BKEY='prava-bilgan';
+const known=()=>{try{return JSON.parse(localStorage.getItem(BKEY))||[]}catch(e){return[]}};
+const range=(a,b)=>Array.from({length:b-a+1},(_,k)=>a+k);
+const TOPICS=[['Tezlik va to‘xtash',range(0,11)],['Chorraha va ustunlik',range(13,19)],['Piyoda, temir yo‘l, chiroqlar',[12,...range(20,27),42]],['Shatak, yuk, haydovchi',range(28,41)],['Quvib o‘tish',range(55,62)],['Yo‘l belgilari (rasmli)',range(43,54)]];
+function meter(label,n,total,p){const w=el('div','','meter',p);el('span',label,'',w);el('span',n+' / '+total,'',w);const g=el('progress','','',w);g.max=total;g.value=n;g.setAttribute('aria-label',label)}
+// Chorraha o‘yini. order: navbat guruhlari
+const CARS={S:[115,165,0,0,-200],N:[85,35,180,0,200],E:[165,85,270,-200,0],W:[35,115,90,200,0]};
+const NAME={S:'Pastdagi',N:'Yuqoridagi',E:'O‘ngdagi',W:'Chapdagi'};
+const LEVELS=[
+ {main:'',order:['E','S'],why:'Belgi yo‘q, yo‘llar teng. O‘ng qo‘l qoidasi: pastdagi mashinaning o‘ngidan kelayotgani birinchi o‘tadi.'},
+ {main:'',order:['S','W'],why:'Teng yo‘llar. Chapdagi mashinaning o‘ng tomonida pastdagi turibdi, shuning uchun chapdagi kutadi.'},
+ {main:'V',order:['S','E'],why:'Asosiy yo‘l tepadan pastga. Belgi bor joyda o‘ng qo‘l qoidasi emas, belgi ishlaydi.'},
+ {main:'H',order:['W','S'],why:'Asosiy yo‘l chapdan o‘ngga. Pastdagi ikkinchi darajalida, u kutadi.'},
+ {main:'',order:['N','E','S'],why:'Har biri o‘ngidagiga yo‘l beradi. Yuqoridagining o‘ngi bo‘sh, u birinchi. Keyin o‘ngdagi, oxirida pastdagi.'},
+ {main:'V',order:['SN','E'],why:'Asosiy yo‘ldagi ikkalasi oldin o‘tadi, ular to‘g‘riga ketyapti va bir-biriga xalaqit bermaydi. O‘ngdagi oxirida.'},
+ {main:'',tram:'W',order:['W','S'],why:'Teng yo‘llarda tramvay relssiz transportdan ustun, qayerdan kelsa ham.'},
+ {main:'V',tram:'E',order:['S','E'],why:'Tramvay ikkinchi darajali yo‘lda. Avval belgi ishlaydi, shuning uchun asosiy yo‘ldagi mashina birinchi.'},
+ {main:'',turn:'S',order:['N','S'],why:'Chapga burilayotgan qarshidan to‘g‘riga kelayotganga yo‘l beradi.'},
+ {main:'V',turn:'N',order:['S','N'],why:'Ikkalasi ham asosiy yo‘lda. Chapga buriladigan yuqoridagi mashina qarshidagini o‘tkazadi.'}];
+const sign=(x,y,m)=>'<g transform="translate('+x+' '+y+')">'+(m?'<path d="M0-10L10 0 0 10-10 0z" fill="#fff"/><path d="M0-6L6 0 0 6-6 0z" fill="#f5c400"/>':'<path d="M-10-8h20L0 10z" fill="#fff" stroke="#d52b1e" stroke-width="3"/>')+'</g>';
+const vehicle=(d,tram)=>{if(tram){const [x,y,r]=CARS[d];return '<g class="car" data-d="'+d+'" role="button" tabindex="0" aria-label="Tramvay"><g transform="translate('+x+' '+y+') rotate('+r+')"><rect x="-12" y="-30" width="24" height="60" rx="5" fill="#e8e8ee" stroke="#6b3fa0" stroke-width="3"/><path d="M-7-22h14v9H-7zM-7-7h14v9H-7zM-7 8h14v9H-7z" fill="#6b3fa0"/></g></g>'}
+ const [x,y,r]=CARS[d],c={S:'#e0473a',N:'#2fae62',E:'#f0a52b',W:'#3b82e6'}[d];
+ return '<g class="car" data-d="'+d+'" role="button" tabindex="0" aria-label="'+NAME[d]+' mashina"><g transform="translate('+x+' '+y+') rotate('+r+')"><rect x="-12" y="-21" width="24" height="42" rx="7" fill="'+c+'"/><path d="M-8-9h16l-2 8h-12z" fill="#cfe8ff"/><path d="M-8 10h16v6h-16z" fill="#cfe8ff"/><path d="M-9-19h5v3h-5zM4-19h5v3H4z" fill="#fff7c2"/></g></g>'};
+function game(l=0){stageOff();hush();$.textContent='';const L=LEVELS[l],cars=L.order.join('').split('');let step=0,left=(L.order[0]||'').split(''),miss=false;
+ el('h2',(l+1)+' / '+LEVELS.length+'. Kim birinchi o‘tadi?');
+ el('p','Mashinalarni o‘tish tartibida bosing. Strelka bo‘lmasa, to‘g‘riga yuradi.','note');
+ let road='<rect width="200" height="200" fill="#3f7d4a"/><path d="M70 0h60v200H70zM0 70h200v60H0z" fill="#454b55"/><path d="M100 0v64M100 136v64M0 100h64M136 100h64" stroke="#fff" stroke-width="2" stroke-dasharray="8 6"/>';
+ if(L.main){const v=L.main==='V';road+=sign(145,45,!v)+sign(55,155,!v)+sign(55,45,v)+sign(145,155,v)}
+ if(L.tram)road+='<path d="M0 '+(L.tram==='W'?107:77)+'h200M0 '+(L.tram==='W'?123:93)+'h200" stroke="#aab" stroke-width="2" fill="none"/>';
+ const arrow=L.turn?'<g fill="none" stroke="#fff" stroke-width="4" pointer-events="none"'+(L.turn==='N'?' transform="rotate(180 100 100)"':'')+'><path d="M115 142Q115 85 66 85"/><path d="M74 77l-10 8 10 8"/></g>':'';
+ const box=el('div','','road');box.innerHTML='<svg viewBox="0 0 200 200">'+road+cars.map(d=>vehicle(d,d===L.tram)).join('')+arrow+'</svg>';
+ const info=el('p','','box');info.textContent=L.main?'Belgilarga qarang.':'Bu chorrahada belgi yo‘q.';info.setAttribute('aria-live','polite');
+ const press=g=>{const d=g.dataset.d;if(g.classList.contains('gone'))return;
+  if(!left.includes(d)){miss=true;info.textContent=L.why;stage([['angry',pick(SCOLD)],['angry',(d===L.tram?'Tramvay':NAME[d]+' mashina')+' hali kutishi kerak!'],...bits(L.why).map(x=>['calm',x])]);return}
+  let [,,,dx,dy]=CARS[d];if(d===L.turn){const k=d==='N'?-1:1;dx=-170*k;dy=-80*k}g.classList.add('gone');g.style.transform='translate('+dx+'px,'+dy+'px)';left=left.filter(x=>x!==d);
+  if(!left.length){step++;if(step<L.order.length)left=L.order[step].split('');else{info.textContent=(miss?'Endi to‘g‘ri. ':pick(PRAISE)+' ')+L.why;
+   btn(l+1<LEVELS.length?'Keyingi chorraha':'Bosh sahifa',()=>l+1<LEVELS.length?game(l+1):home(),'main').scrollIntoView({block:'nearest'})}}};
+ box.querySelectorAll('.car').forEach(g=>{g.onclick=()=>press(g);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();press(g)}}});
+ btn('Qaytadan',()=>game(l));btn('Bosh sahifa',home)}
+function privacy(){stageOff();hush();clearInterval(timer);$.textContent='';
+ el('h2','Maxfiylik siyosati');el('p','Oxirgi tahrir: 2026-yil 27-dekabr','note');
+ [['Nima saqlanadi','Xato va to‘g‘ri javob berilgan savollar ro‘yxati hamda ovoz sozlamasi. Ular faqat shu qurilmadagi brauzerda turadi. Ilova ro‘yxatdan o‘tishni, ism yoki telefon raqamini so‘ramaydi.'],
+ ['Reklama va kuzatuv','Ilovada reklama ham, statistika yig‘uvchi vosita ham yo‘q.'],
+ ['AI ustoz','«Ustozdan so‘rash» faqat Claude ichida ishlaydi. Yozgan savolingiz javob olish uchun Claude’ga (Anthropic) yuboriladi. Shaxsiy ma’lumot yozmang.'],
+ ['Ovoz','Matnni qurilmangiz yoki brauzeringizning ovoz xizmati o‘qiydi. Ba’zi ovozlar matnni o‘z serveriga yuborishi mumkin. Ilova mikrofondan foydalanmaydi.'],
+ ['Boshqa xizmatlar','Sayt joylashgan xizmat (masalan, GitHub Pages) va shrift yuklanadigan Google Fonts sizning IP manzilingizni ko‘rishi mumkin.'],
+ ['O‘chirish','Brauzerda shu saytning ma’lumotlarini tozalasangiz, saqlangan natijalar o‘chadi.']].forEach(([h,t])=>{const d=el('div','','box');el('strong',h,'',d);el('div',t,'',d)});
+ btn('Bosh sahifa',home,'main');scrollTo(0,0)}
+function home(){stageOff();hush();clearInterval(timer);$.textContent='';
+ teacher('calm','Keldingmi? Xato qilsang ayab o‘tirmayman. Boshla!');
+ const kn=known().filter(n=>Q[n]);
+ meter('Imtihonga tayyorlik: '+Math.round(kn.length/Q.length*100)+'%',kn.length,Q.length,el('div','','box'));
+ el('h2','Qanday mashq qilamiz?');
+ btn('Imtihon rejimi: 20 savol, 25 daqiqa',()=>start(true),'main');
+ btn('O‘rganish rejimi: ustoz darhol tushuntiradi',()=>start(false));
+ btn('🚗 Chorraha o‘yini: kim birinchi o‘tadi?',()=>game());
+ const m=load().filter(n=>Q[n]);
+ if(m.length)btn('Xatolarim ustida ishlash ('+m.length+' ta)',()=>start(false,m));
+ el('h2','Mavzular');
+ TOPICS.forEach(([name,ids])=>{const b=btn('',()=>start(false,ids));meter(name,ids.filter(n=>kn.includes(n)).length,ids.length,b)});
+ el('p','O‘tish uchun 20 tadan kamida 18 ta to‘g‘ri javob kerak (A, B, C, D toifalari). Bankda '+Q.length+' ta savol bor. Bular rasmiy imtihon biletlari emas, mashq uchun tuzilgan.','note');
+ const v=btn('',()=>{voiceOn=!voiceOn;try{localStorage.setItem(VKEY,voiceOn?'1':'0')}catch(e){}if(!voiceOn)hush();label()});
+ const label=()=>{v.textContent=voiceOn?'🔊 Ustoz ovozi: yoqilgan':'🔇 Ustoz ovozi: o‘chirilgan'};label();
+ askBox('O‘quvchi umumiy savol bermoqda.',$);
+ btn('Maxfiylik siyosati',privacy)}
+function start(x,only){exam=x;set=mix(only||Q.map((_,n)=>n)).slice(0,20);i=score=0;wrong=[];
+ clearInterval(timer);if(x){end=Date.now()+25*60000;timer=setInterval(tick,1000)}show()}
+const left=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function tick(){if(Date.now()>=end)return finish(true);const t=document.getElementById('t');if(t)t.textContent=left()}
+function show(){stageOff();hush();$.textContent='';const n=set[i],q=Q[n];
+ const bar=el('div','','bar');el('span',(i+1)+' / '+set.length,'',bar);el('span',exam?left():'','',bar).id='t';
+ if(q[5])el('div','','pic').innerHTML=S[q[5]];
+ el('h2',q[0]);
+ const bs=mix([1,2,3]).map(k=>{const b=btn(q[k],()=>answer(n,k,b,bs));b.dataset.k=k;return b});
+ let msg;btn('🔊 Ovozda o‘qish',()=>speak(q[0]+'. '+bs.map((x,j)=>(j+1)+'. '+x.textContent).join('. '),msg));
+ msg=el('p','','note');
+ btn('Bosh sahifa',home)}
+function mark(n,right){const g=known().filter(v=>v!==n);if(right)g.push(n);try{localStorage.setItem(BKEY,JSON.stringify(g))}catch(e){}
+ let m=load().filter(v=>v!==n);if(!right)m.push(n);save(m)}
+function answer(n,k,b,bs){const right=k===1,repeat=load().includes(n);hush();bs.forEach(x=>x.disabled=true);mark(n,right);
+ if(right)score++;else wrong.push([n,Q[n][k]]);
+ if(exam){i++;return i<set.length?show():finish()}
+ bs.find(x=>x.dataset.k==='1').classList.add('ok');if(!right)b.classList.add('bad');
+ const d=el('div','','box'),scold=right?pick(PRAISE):pick(repeat?AGAIN:SCOLD),body=right?E[n]:why(n,Q[n][k]);
+ const t=teacher(right?'happy':'angry',scold,d);el('div',body,'',t);el('div','Manba: '+Q[n][4],'note',d);
+ const say=()=>stage([...bits(scold).map(x=>['angry',x]),['angry',pick(Q[n][5]?SIGNROAST:ROAST)],['calm','To‘g‘risi: '+Q[n][1]+'.'],...bits(E[n]).map(x=>['calm',x]),['angry','Endi eslab qol!']]);
+ if(!right)el('button','🔊 Ustoz yana urishsin','',d).onclick=say;
+ askBox('Savol: '+Q[n][0]+' To‘g‘ri javob: '+Q[n][1]+'. O‘quvchi tanlagan javob: '+Q[n][k]+'. Izoh: '+E[n],d);
+ btn(i+1<set.length?'Keyingi savol':'Natijani ko‘rish',()=>{i++;i<set.length?show():finish()},'main');
+ if(!right)say();d.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function finish(timeout){hush();clearInterval(timer);
+ if(timeout)set.slice(i).forEach(n=>wrong.push([n,'javob berilmadi']));
+ $.textContent='';const t=set.length,need=Math.ceil(t*.9),pass=score>=need;
+ el('h2',(timeout?'Vaqt tugadi. ':'')+'Natija: '+score+' / '+t);
+ el('div',pass?'O‘tdingiz':'O‘tmadingiz. Kamida '+need+' ta to‘g‘ri javob kerak.','box '+(pass?'ok':'bad'));
+ const verdict=pass?'O‘tding. Yaxshi, lekin yo‘lda ham shunday diqqatli bo‘l!':'Yiqilding! '+wrong.length+' ta xato. Pastdagilarni o‘qi va qaytadan yech.';
+ teacher(pass?'happy':'angry',verdict);const vm=el('p','','note');
+ wrong.forEach(([n,a])=>{const d=el('div','','box');if(Q[n][5])el('div','','pic',d).innerHTML=S[Q[n][5]];el('strong',Q[n][0],'',d);el('div','Sizniki: '+a,'note',d);el('div','To‘g‘risi: '+Q[n][1]+' ('+Q[n][4]+')','',d);el('div','Ustoz: '+E[n],'',d);const m=el('p','','note',d);el('button','🔊 Ustoz tushuntirsin','',d).onclick=()=>speak(plain(pick(SCOLD)+' '+why(n,a)),m)});
+ btn('Yana mashq qilish',home,'main');scrollTo(0,0);if(voiceOn)speak(plain(verdict),vm)}
+home();
+</script>
+</body>
+</html>
